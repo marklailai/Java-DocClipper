@@ -1,0 +1,210 @@
+html,
+body {
+  width: 420px;
+  height: 250px;
+  overflow: hidden;
+  background: #e8edf1;
+}
+
+body {
+  margin: 0;
+  color: #17202a;
+  font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+}
+
+#app,
+#app > [class~="w-[500px]"] {
+  width: 420px !important;
+  height: 250px !important;
+  max-width: 420px !important;
+  max-height: 250px !important;
+  overflow: hidden !important;
+  background: #f5f7f8;
+  box-shadow: none !important;
+}
+
+:root,
+[data-theme],
+body {
+  --color-base-100: #f8faf9;
+  --color-base-200: #eef2f1;
+  --color-base-300: #d7dfdc;
+  --color-base-content: #17202a;
+  --color-primary: #216869;
+  --color-primary-content: #ffffff;
+  --color-secondary: #394867;
+  --color-secondary-content: #ffffff;
+  --color-accent: #b85c38;
+  --color-accent-content: #ffffff;
+  --color-neutral: #17202a;
+  --color-neutral-content: #f8faf9;
+  --color-success: #2f855a;
+  --color-warning: #b7791f;
+  --color-error: #b91c1c;
+  --radius-box: 8px;
+  --radius-field: 6px;
+  --radius-selector: 6px;
+}
+
+header[data-v-c1e03ec3],
+[class*="sticky"][class*="bg-neutral"] {
+  height: 44px !important;
+  background: #17202a !important;
+  color: #f8faf9 !important;
+  border-bottom: 1px solid #0f1720 !important;
+  box-shadow: 0 1px 0 rgba(255, 255, 255, .06) inset;
+}
+
+main[data-v-c1e03ec3] {
+  min-height: 206px !important;
+  max-height: 206px !important;
+  background: #eef2f1 !important;
+}
+
+.router-view[data-v-6841b50c] {
+  background: #eef2f1 !important;
+  padding-bottom: 12px !important;
+}
+
+footer[data-v-c1e03ec3],
+[class*="grid-cols-3"][class*="border-t"] {
+  height: 52px !important;
+  background: #ffffff !important;
+  border-top: 1px solid #cfd8d5 !important;
+  box-shadow: 0 -1px 0 rgba(23, 32, 42, .05);
+}
+
+.btn {
+  min-height: 34px !important;
+  border-radius: 7px !important;
+  border-width: 1px !important;
+  font-weight: 650 !important;
+  letter-spacing: 0 !important;
+  box-shadow: 0 1px 0 rgba(255, 255, 255, .18) inset, 0 1px 2px rgba(23, 32, 42, .12) !important;
+}
+
+.btn-neutral,
+.btn-primary,
+.btn-secondary,
+.btn-accent {
+  color: #ffffff !important;
+}
+
+.btn-neutral {
+  background: #17202a !important;
+  border-color: #17202a !important;
+}
+
+.btn-primary {
+  background: #216869 !important;
+  border-color: #1a5556 !important;
+}
+
+.btn-secondary {
+  background: #394867 !important;
+  border-color: #2d3952 !important;
+}
+
+.btn-accent {
+  background: #b85c38 !important;
+  border-color: #984a2d !important;
+}
+
+.btn:hover {
+  filter: brightness(.96);
+}
+
+.bg-white,
+[class*="from-white"],
+[class*="via-white"] {
+  background-color: #ffffff !important;
+}
+
+.bg-slate-50,
+.bg-blue-50,
+.bg-blue-100,
+.bg-emerald-50,
+.bg-emerald-50\/50,
+.bg-orange-50,
+.bg-orange-50\/80,
+.bg-red-50 {
+  background-color: #f8faf9 !important;
+}
+
+.text-blue-500,
+.text-blue-600,
+.text-emerald-600,
+.text-orange-600 {
+  color: #216869 !important;
+}
+
+.border-gray-100,
+.border-gray-200,
+.border-blue-100,
+.border-blue-200,
+.border-emerald-100,
+.border-emerald-200,
+.border-orange-100,
+.border-red-100 {
+  border-color: #d7dfdc !important;
+}
+
+.rounded-xl,
+.rounded-2xl {
+  border-radius: 8px !important;
+}
+
+section,
+.rounded-xl,
+.rounded-2xl,
+[class*="shadow-sm"],
+[class*="shadow-md"],
+[class*="shadow-xl"] {
+  box-shadow: 0 1px 2px rgba(23, 32, 42, .08) !important;
+}
+
+.alert {
+  border-radius: 8px !important;
+  border: 1px solid #cfd8d5 !important;
+  box-shadow: 0 8px 20px rgba(23, 32, 42, .18) !important;
+}
+
+.alert-success {
+  background: #e7f4ee !important;
+  color: #174d35 !important;
+}
+
+.alert-error,
+.bg-red-600 {
+  background: #b91c1c !important;
+  color: #ffffff !important;
+}
+
+.progress-striped,
+.bg-emerald-500 {
+  background-color: #2f855a !important;
+}
+
+.bg-blue-500 {
+  background-color: #216869 !important;
+}
+
+.bg-red-500 {
+  background-color: #b91c1c !important;
+}
+
+[class*="grid-cols-5"] {
+  gap: 8px !important;
+}
+
+[class~="w-[60px]"] {
+  width: 56px !important;
+}
+
+.modern-scroll[data-v-c1e03ec3]::-webkit-scrollbar {
+  width: 6px !important;
+}
+
+.modern-scroll[data-v-c1e03ec3]:hover::-webkit-scrollbar-thumb {
+  background: rgba(23, 32, 42, .28) !important;
+}
