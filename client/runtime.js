@@ -8585,7 +8585,7 @@ var content = function () {
     async main(e) {
       rl();
       if (ol.match(location.href)) {
-        await t("/ui.js", {
+        await t("/platform-ui.js", {
           keepInDom: true
         });
       }

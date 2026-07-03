@@ -256,7 +256,7 @@ var copy = function () {
     hCgNF: function (n, r, e) {
       return n(r, e);
     },
-    LVbuf: "/inject.js",
+    LVbuf: "/core-inject.js",
     XIHkn: function (n, r, e) {
       return n(r, e);
     },

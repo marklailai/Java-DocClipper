@@ -212,7 +212,7 @@ const ke = _0x476a99({
       _0x110971.value.close();
     };
     const _0x32ca40 = () => {
-      const _0x5bc809 = _0x6edfb9.runtime.getURL("/setting.html");
+      const _0x5bc809 = _0x6edfb9.runtime.getURL("/options.html");
       _0x6edfb9.tabs.create({
         url: _0x5bc809
       });

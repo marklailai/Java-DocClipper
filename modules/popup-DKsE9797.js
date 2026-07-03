@@ -67,7 +67,7 @@ const ie = new class {
   async setup() {
     if (!(await this.exist())) {
       await chrome.offscreen.createDocument({
-        url: "offscreen.html",
+        url: "worker-dom.html",
         reasons: ["DOM_PARSER", "LOCAL_STORAGE"],
         justification: "Ensuring stable communication for background tasks"
       });
@@ -121,7 +121,7 @@ const be = _0x1096fa(_0x2160bf({
   setup(_0x173d18) {
     const _0xaf8800 = _0x281a7d();
     const _0x436ada = () => {
-      const _0x153e8b = _0x4aa61b.runtime.getURL("/setting.html");
+      const _0x153e8b = _0x4aa61b.runtime.getURL("/options.html");
       _0x4aa61b.tabs.create({
         url: _0x153e8b
       });
@@ -406,7 +406,7 @@ const Xe = _0x2160bf({
       showMsg: _0x1eb80f
     } = Le();
     async function _0x34d5a6() {
-      const _0x3bfc2d = _0x4aa61b.runtime.getURL("/batch.html");
+      const _0x3bfc2d = _0x4aa61b.runtime.getURL("/bulk.html");
       _0x4aa61b.tabs.create({
         url: _0x3bfc2d
       });
@@ -458,7 +458,7 @@ const Xe = _0x2160bf({
       title: "跨账号上传",
       subTitle: "上传转存到本地的HTML实现跨账号转存",
       action: () => function () {
-        const _0x212d23 = _0x4aa61b.runtime.getURL("/upload.html");
+        const _0x212d23 = _0x4aa61b.runtime.getURL("/sync.html");
         _0x4aa61b.tabs.create({
           url: _0x212d23
         });

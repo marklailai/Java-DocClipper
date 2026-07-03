@@ -459,7 +459,7 @@ var background = function () {
     HrPlD: function (n, t) {
       return n(t);
     },
-    fQBaM: "offscreen.html",
+    fQBaM: "worker-dom.html",
     FPnaT: "DOM_PARSER",
     xiKxF: "LOCAL_STORAGE",
     BKhTQ: "Ensuring stable communication for background tasks",
