@@ -3031,8 +3031,8 @@ const fa = new class {
   }
 }(50);
 const ga = new class {
-  mainScriptPath = "content-scripts/content.js";
-  topScriptPath = "content-scripts/top.js";
+  mainScriptPath = "client/runtime.js";
+  topScriptPath = "client/bridge.js";
   async mainInjected(_0x5ae991) {
     try {
       return (await _0x162f0a.contentProxy.ping(_0x5ae991)) === "pong";

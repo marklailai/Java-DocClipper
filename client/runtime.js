@@ -455,7 +455,7 @@ var content = function () {
     }
     if (t.options?.cssInjectionMode === "ui") {
       const t = await async function () {
-        const t = e.runtime.getURL("/content-scripts/content.css");
+        const t = e.runtime.getURL("/client/runtime.css");
         try {
           return await (await fetch(t)).text();
         } catch (n) {
