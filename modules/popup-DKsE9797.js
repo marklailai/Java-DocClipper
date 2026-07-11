@@ -7,6 +7,7 @@ import { t as _0x591134, T as _0x239f6c, a as _0x5c30c9 } from "./task-Bqnnoby-.
 import { _ as _0x477daf, f as _0x494100, a as _0x1916ec, b as _0x4c3985, c as _0x19f076, P as _0x4ddd98 } from "./price-CQlYQ-AW.js";
 import { D as _0x5e5963, a as _0x54da5c, u as _0x4d8321 } from "./pro-Dc6CYB7U.js";
 import { a as _0x439fdc } from "./adapter-factory-C_YhyefJ.js";
+import { verifyLicense } from "../client/license.js";
 const ie = new class {
   mutexPromise = null;
   async ensureOffscreen() {
@@ -1577,4 +1578,285 @@ _0x522b0f.addContentService();
 _0x522b0f.addOffscreenService();
 _0x522b0f.addBgService();
 const Vs = _0x535596();
-_0x22614c(Ms).use(Vs).mount("#app");
+
+function renderActivationUI(errorMsg = "") {
+  const styleEl = document.createElement("style");
+  styleEl.textContent = `
+    .activation-wrapper {
+      background: radial-gradient(circle at top left, #ffffff, #f7f9fc);
+      color: #1f2937;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      padding: 30px 24px;
+      border-radius: 12px;
+      box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.05), 0 4px 6px -2px rgba(0, 0, 0, 0.03);
+      max-width: 440px;
+      margin: 10px auto;
+      border: 1px solid rgba(229, 231, 235, 0.5);
+      animation: fadeIn 0.4s ease-out;
+      box-sizing: border-box;
+    }
+    .activation-title {
+      font-size: 20px;
+      font-weight: 800;
+      background: linear-gradient(135deg, #1e3a8a 0%, #3b82f6 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      margin-bottom: 6px;
+      text-align: center;
+    }
+    .activation-subtitle {
+      font-size: 12px;
+      color: #6b7280;
+      text-align: center;
+      margin-bottom: 20px;
+      line-height: 1.5;
+    }
+    .form-group {
+      margin-bottom: 16px;
+      text-align: left;
+    }
+    .form-group label {
+      display: block;
+      font-size: 11px;
+      font-weight: 700;
+      color: #4b5563;
+      margin-bottom: 6px;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+    }
+    .form-group input, .form-group textarea {
+      width: 100%;
+      padding: 10px 12px;
+      border: 1.5px solid #e5e7eb;
+      border-radius: 8px;
+      font-size: 13px;
+      color: #1f2937;
+      background: #ffffff;
+      transition: all 0.2s ease;
+      box-sizing: border-box;
+    }
+    .form-group input:focus, .form-group textarea:focus {
+      border-color: #3b82f6;
+      box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.15);
+      outline: none;
+    }
+    .form-group textarea {
+      resize: none;
+      font-family: monospace;
+      font-size: 11px;
+    }
+    .activate-button {
+      width: 100%;
+      padding: 12px;
+      background: linear-gradient(135deg, #2563eb 0%, #1d4ed8 100%);
+      color: white;
+      border: none;
+      border-radius: 8px;
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+      box-shadow: 0 4px 6px -1px rgba(37, 99, 235, 0.2);
+      transition: all 0.2s ease;
+      margin-top: 6px;
+    }
+    .activate-button:hover {
+      transform: translateY(-1px);
+      box-shadow: 0 6px 12px -1px rgba(37, 99, 235, 0.3);
+    }
+    .activate-button:active {
+      transform: translateY(0);
+    }
+    .activate-error {
+      margin-top: 14px;
+      padding: 10px 12px;
+      border-radius: 6px;
+      background-color: #fef2f2;
+      border: 1px solid #fee2e2;
+      color: #dc2626;
+      font-size: 12px;
+      display: ${errorMsg ? 'block' : 'none'};
+      line-height: 1.4;
+      text-align: left;
+    }
+    .purchase-note {
+      font-size: 11px;
+      color: #9ca3af;
+      text-align: center;
+      margin-top: 20px;
+    }
+    .purchase-note a {
+      color: #2563eb;
+      text-decoration: none;
+      font-weight: 500;
+    }
+    .purchase-note a:hover {
+      text-decoration: underline;
+    }
+    .file-upload-group {
+      margin-top: 10px;
+      margin-bottom: 14px;
+      padding: 10px;
+      border: 1.5px dashed #d1d5db;
+      border-radius: 8px;
+      text-align: center;
+      background: #f9fafb;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+    .file-upload-group:hover {
+      border-color: #3b82f6;
+      background: #eff6ff;
+    }
+    .file-upload-label {
+      font-size: 11px;
+      color: #4b5563;
+      font-weight: 500;
+      cursor: pointer;
+      display: block;
+    }
+    .file-upload-label span {
+      color: #2563eb;
+      font-weight: 600;
+    }
+    #file-input {
+      display: none;
+    }
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(6px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+  `;
+  document.head.appendChild(styleEl);
+
+  const container = document.getElementById("app");
+  if (!container) return;
+
+  container.style.width = "400px";
+  container.innerHTML = `
+    <div class="activation-wrapper">
+      <div class="activation-title">Activate Doc Clipper</div>
+      <div class="activation-subtitle">Enter license key or upload license file to activate.</div>
+      <form id="activation-form">
+        <div class="file-upload-group" id="drop-zone">
+          <label class="file-upload-label" for="file-input">
+            Drag & drop <code>license.lic</code> here or <span>browse</span>
+          </label>
+          <input type="file" id="file-input" accept=".lic,.txt">
+        </div>
+        <div class="form-group">
+          <label>Email Address</label>
+          <input type="email" id="activation-email" placeholder="your@email.com" required>
+        </div>
+        <div class="form-group">
+          <label>License Key</label>
+          <textarea id="activation-key" placeholder="Paste your activation key here..." rows="4" required></textarea>
+        </div>
+        <button type="submit" class="activate-button" id="submit-btn">Activate Now</button>
+      </form>
+      <div class="activate-error" id="error-box">${errorMsg}</div>
+      <div class="purchase-note">
+        Don't have a license key? <a href="https://yourwebsite.com/buy" target="_blank">Purchase subscription</a>
+      </div>
+    </div>
+  `;
+
+  const form = document.getElementById("activation-form");
+  const errorBox = document.getElementById("error-box");
+  const submitBtn = document.getElementById("submit-btn");
+  
+  const fileInput = document.getElementById("file-input");
+  const keyTextarea = document.getElementById("activation-key");
+  const emailInput = document.getElementById("activation-email");
+  const dropZone = document.getElementById("drop-zone");
+
+  const performActivation = async (emailInputVal, keyInputVal) => {
+    submitBtn.disabled = true;
+    submitBtn.textContent = "Verifying...";
+    errorBox.style.display = "none";
+
+    try {
+      const status = await verifyLicense(keyInputVal);
+      if (status.valid) {
+        if (status.email.toLowerCase() !== emailInputVal.toLowerCase()) {
+          throw new Error("License email does not match entered email address.");
+        }
+        chrome.storage.local.set({ licenseKey: keyInputVal }, () => {
+          window.location.reload();
+        });
+      } else {
+        throw new Error(status.reason || "Invalid license key.");
+      }
+    } catch (err) {
+      errorBox.textContent = err.message;
+      errorBox.style.display = "block";
+      submitBtn.disabled = false;
+      submitBtn.textContent = "Activate Now";
+    }
+  };
+
+  const handleLicenseFile = (file) => {
+    if (!file) return;
+    const reader = new FileReader();
+    reader.onload = async (event) => {
+      const content = event.target.result.trim();
+      keyTextarea.value = content;
+      
+      try {
+        const parts = content.split('.');
+        if (parts.length === 2) {
+          const dataStr = atob(parts[0].replace(/-/g, '+').replace(/_/g, '/'));
+          const data = JSON.parse(dataStr);
+          if (data.email) {
+            emailInput.value = data.email;
+            // Instantly verify and activate!
+            await performActivation(data.email, content);
+          }
+        }
+      } catch (err) {
+        errorBox.textContent = "Failed to parse license file: " + err.message;
+        errorBox.style.display = "block";
+      }
+    };
+    reader.readAsText(file);
+  };
+
+  fileInput.addEventListener("change", (e) => {
+    const file = e.target.files[0];
+    handleLicenseFile(file);
+  });
+
+  dropZone.addEventListener("dragover", (e) => {
+    e.preventDefault();
+    dropZone.style.borderColor = "#3b82f6";
+    dropZone.style.background = "#eff6ff";
+  });
+
+  dropZone.addEventListener("dragleave", () => {
+    dropZone.style.borderColor = "#d1d5db";
+    dropZone.style.background = "#f9fafb";
+  });
+
+  dropZone.addEventListener("drop", (e) => {
+    e.preventDefault();
+    dropZone.style.borderColor = "#d1d5db";
+    dropZone.style.background = "#f9fafb";
+    const file = e.dataTransfer.files[0];
+    handleLicenseFile(file);
+  });
+
+  form.addEventListener("submit", async (e) => {
+    e.preventDefault();
+    const emailInputVal = emailInput.value.trim();
+    const keyInputVal = keyTextarea.value.trim();
+    await performActivation(emailInputVal, keyInputVal);
+  });
+}
+
+chrome.storage.local.get(['licenseKey'], async (result) => {
+  const status = await verifyLicense(result.licenseKey);
+  if (status.valid) {
+    _0x22614c(Ms).use(Vs).mount("#app");
+  } else {
+    renderActivationUI(result.licenseKey ? (status.reason || "License key is invalid or expired") : "");
+  }
+});

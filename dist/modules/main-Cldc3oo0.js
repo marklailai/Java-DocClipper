@@ -1,0 +1,8 @@
+const o = (_0x51c6af, _0x569026) => {
+  const _0x4786d = _0x51c6af.__vccOpts || _0x51c6af;
+  for (const [_0x3523a8, _0xf80a39] of _0x569026) {
+    _0x4786d[_0x3523a8] = _0xf80a39;
+  }
+  return _0x4786d;
+};
+export { o as _ };

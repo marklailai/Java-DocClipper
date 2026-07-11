@@ -269,11 +269,15 @@ class g {
     }
   }
   async ensureScriptInjected() {
-    const _0xcd0d1a = {
-      frameId: this.tab.frameId || 0,
-      tabId: this.tab.id
-    };
-    await _0x527534.pageProxy.ensureMainContentScriptInjected(_0xcd0d1a);
+    try {
+      const _0xcd0d1a = {
+        frameId: this.tab.frameId || 0,
+        tabId: this.tab.id
+      };
+      await _0x527534.pageProxy.ensureMainContentScriptInjected(_0xcd0d1a);
+    } catch (_0xe) {
+      console.warn('[ensureScriptInjected] Content script injection failed:', _0xe.message);
+    }
   }
   async getAuthData() {
     const {

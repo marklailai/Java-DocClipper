@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>文档上传</title>
+    <!-- 重点 2: 之前页面中用到的小动画可以放在这里，如果是全局的 -->
+    <style>
+        /* 如果你的组件里没有加 scoped，这段动画最好放在全局的 style.css 里，或者留在这里 */
+        @keyframes float-y {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-3px); }
+        }
+        .animate-floating { animation: float-y 2s ease-in-out infinite; }
+    </style>
+  <script type="module" crossorigin src="/modules/upload-DBXleE0Q.js"></script>
+  <link rel="modulepreload" crossorigin href="/modules/vendor-modules-Bfm1VIhr.js">
+  <link rel="modulepreload" crossorigin href="/modules/server-1qW-4ieX.js">
+  <link rel="modulepreload" crossorigin href="/modules/main-Cldc3oo0.js">
+  <link rel="modulepreload" crossorigin href="/modules/logo-CHS6UP4E.js">
+  <link rel="modulepreload" crossorigin href="/modules/header.vue_vue_type_script_setup_true_lang-BFdbaZ_s.js">
+  <link rel="modulepreload" crossorigin href="/modules/opfs-meta-helper-B6XikwQh.js">
+  <link rel="modulepreload" crossorigin href="/modules/task-Bqnnoby-.js">
+  <link rel="stylesheet" crossorigin href="/styles/vendor-modules-Cq0duLV2.css">
+  <link rel="stylesheet" crossorigin href="/styles/main-DYdRolF5.css">
+  <link rel="stylesheet" crossorigin href="/styles/upload-CJUwP10F.css">
+</head>
+
+<!-- 重点 3: 将字体、背景色、文字颜色全部转为 Tailwind 类 -->
+<body class="min-h-screen bg-[#f8fafc] text-[#334155] font-sans antialiased">
+    
+    <!-- 重点 4: 给 #app 也加上高度，防止内部 flex 撑不开屏幕 -->
+    <div id="app" class="flex flex-col min-h-screen w-full"></div>
+    
+
+</body>
+
+</html>

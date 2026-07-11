@@ -33479,10 +33479,8 @@ class X extends b {
   async getDoc() {
     const _0x570131 = await this.guest.getDocx();
     const _0x526017 = await this.getDocAtt(_0x570131.html, _0x570131.padId);
-    this.data.content = {
-      html: _0x570131.html,
-      atts: _0x526017
-    };
+    this.data.content = this.normalizeQqHtml(_0x570131.html);
+    this.data.atts = _0x526017 || [];
     this.data.title = _0x570131.title;
     this.data.ownerId = _0x570131.ownerId;
     this.data.editTime = _0x570131.lastModifyTime;
@@ -33492,6 +33490,13 @@ class X extends b {
         name: _0x570131.userName
       };
     }
+  }
+  normalizeQqHtml(_0x2f46fa) {
+    const _0x1bcc4e = _0x2f46fa || "";
+    if (_0x1bcc4e.includes("youxia-page-block")) {
+      return _0x1bcc4e;
+    }
+    return "<div class=\"youxia-page-block\">" + _0x1bcc4e + "</div>";
   }
   async getPdf(_0x17e914) {
     const _0x3d3da0 = await fetch("https://docs.qq.com/dop-api/pdf/data/get?id=" + _0x17e914);
@@ -34560,7 +34565,7 @@ class ae extends b {
   }
   keys;
   async fillUser() {
-    const _0x123d6d = await this.getKDocsKeys(this.data.url);
+    const _0x123d6d = await this.getKDocsKeys(this.getKDocsInfoUrl());
     if (!_0x123d6d) {
       throw new _0x577e2a("获取文档信息失败");
     }
@@ -34574,6 +34579,24 @@ class ae extends b {
     };
     this.data.title = this.removeFileExtension(_0x123d6d.fileName);
     this.data.editTime = _0x123d6d.modify_time;
+  }
+  getKDocsInfoUrl() {
+    const _0x4b6325 = new URL(this.data.url);
+    if (_0x4b6325.hostname.endsWith("kdocs.cn") && this.data.docId) {
+      _0x4b6325.pathname = "/l/" + this.data.docId;
+    }
+    return _0x4b6325.toString();
+  }
+  getKDocsHeaders(_0x392f54 = false) {
+    const _0x5d2044 = {};
+    if (_0x392f54) {
+      _0x5d2044["Content-Type"] = "application/json";
+    }
+    const _0x29c619 = Object.entries(this.data.auth?.cookie || {}).map(([_0x33a976, _0xc155a6]) => _0x33a976 + "=" + _0xc155a6).join("; ");
+    if (_0x29c619) {
+      _0x5d2044.Cookie = _0x29c619;
+    }
+    return _0x5d2044;
   }
   async clip() {
     const _0x2a6af4 = await this.fetchToken(this.keys);
@@ -34592,11 +34615,65 @@ class ae extends b {
     const _0x24ee96 = await new le(_0x3ddbbb).start();
     const _0xbcfd22 = this.buildListStyleIntentRecord(_0x24ee96);
     const _0x208b27 = await this.fetchShapeUrls(_0x5bd19b.shapes);
-    this.data.content = {
+    this.data.kdocsContent = {
       textStream: _0x24ee96.textStream,
       listStyle: _0xbcfd22,
       shapes: _0x208b27
     };
+    this.data.content = this.buildKDocsHtml(this.data.kdocsContent);
+  }
+  buildKDocsHtml(_0x492bef) {
+    const _0x3357e4 = [...(_0x492bef.textStream || [])].sort((_0x22e5ba, _0x44ed1e) => (_0x22e5ba.pos || 0) - (_0x44ed1e.pos || 0));
+    const _0x5d06c7 = _0x492bef.shapes || {};
+    let _0x2456e7 = "";
+    for (const _0x3f041d of _0x3357e4) {
+      const _0x5d2ead = this.extractKDocsText(_0x3f041d);
+      if (_0x5d2ead) {
+        const _0x1d8d30 = this.escapeHtml(_0x5d2ead).replace(/\r?\n/g, "<br>");
+        _0x2456e7 += "<p>" + _0x1d8d30 + "</p>";
+      }
+      const _0x4f4ddb = _0x5d06c7[_0x3f041d.pos];
+      if (_0x4f4ddb?.url) {
+        _0x2456e7 += "<p><img src=\"" + this.escapeHtml(_0x4f4ddb.url) + "\" /></p>";
+      }
+    }
+    if (!_0x2456e7) {
+      _0x2456e7 = "<p></p>";
+    }
+    return "<div class=\"youxia-page-block\">" + _0x2456e7 + "</div>";
+  }
+  extractKDocsText(_0x1fd909) {
+    if (_0x1fd909 == null) {
+      return "";
+    }
+    if (typeof _0x1fd909 === "string") {
+      return _0x1fd909;
+    }
+    for (const _0x386e50 of ["text", "content", "value", "insert", "str", "chars"]) {
+      const _0x4efe6f = _0x1fd909[_0x386e50];
+      if (typeof _0x4efe6f === "string") {
+        return _0x4efe6f;
+      }
+      if (Array.isArray(_0x4efe6f)) {
+        const _0x5afe5b = _0x4efe6f.map(_0x351ccf => this.extractKDocsText(_0x351ccf)).join("");
+        if (_0x5afe5b) {
+          return _0x5afe5b;
+        }
+      }
+    }
+    if (Array.isArray(_0x1fd909.runs)) {
+      return _0x1fd909.runs.map(_0x12fe6c => this.extractKDocsText(_0x12fe6c)).join("");
+    }
+    return "";
+  }
+  escapeHtml(_0x248486) {
+    return String(_0x248486).replace(/[&<>"']/g, _0x544373 => ({
+      "&": "&amp;",
+      "<": "&lt;",
+      ">": "&gt;",
+      "\"": "&quot;",
+      "'": "&#39;"
+    })[_0x544373]);
   }
   removeFileExtension(_0xec10e) {
     if (!_0xec10e) {
@@ -34649,21 +34726,33 @@ class ae extends b {
     try {
       const _0x400507 = await fetch(_0x1f7681, {
         method: "GET",
+        headers: this.getKDocsHeaders(),
         credentials: "include"
       });
       if (!_0x400507.ok) {
-        throw new Error("Network response was not ok");
+        throw new Error("HTTP " + _0x400507.status + " " + _0x400507.statusText);
+      }
+      if (_0x400507.url && (new URL(_0x400507.url).hostname.endsWith("account.kdocs.cn") || _0x400507.url.includes("/passport/"))) {
+        throw new Error("redirected to KDocs login page: " + _0x400507.url);
       }
       const _0x356bb6 = await _0x400507.text();
+      if (_0x356bb6.includes("passport/singlesign") || _0x356bb6.includes("account.kdocs.cn")) {
+        throw new Error("received KDocs login page instead of document page");
+      }
       const _0x2fd785 = se.parseEnv(_0x356bb6);
       if (_0x2fd785) {
         return _0x2fd785;
       }
-    } catch (_0x16bc67) {}
+      throw new Error("__WPSENV__ not found or invalid in page HTML");
+    } catch (_0x16bc67) {
+      const _0x498577 = _0x16bc67 instanceof Error ? _0x16bc67.message : String(_0x16bc67);
+      throw new _0x577e2a("获取金山文档信息失败: " + _0x498577 + " (" + _0x1f7681 + ")");
+    }
   }
   async fetchToken(_0x550553) {
     const _0x383007 = await fetch("https://www.kdocs.cn/api/v3/office/session/" + this.data.docId + "/" + _0x550553._app + "?first", {
       method: "POST",
+      headers: this.getKDocsHeaders(true),
       credentials: "include",
       body: JSON.stringify({
         token: "",
@@ -34678,18 +34767,29 @@ class ae extends b {
         reuse_session_id: "edit/" + _0x550553.fileId
       })
     });
-    return (await _0x383007.json()).token;
+    if (!_0x383007.ok) {
+      throw new _0x577e2a("获取金山会话 token 失败: HTTP " + _0x383007.status + " " + _0x383007.statusText);
+    }
+    const _0x1d93c5 = await _0x383007.json();
+    if (!_0x1d93c5.token) {
+      throw new _0x577e2a("获取金山会话 token 失败: 响应缺少 token");
+    }
+    return _0x1d93c5.token;
   }
   async fetchShapeUrls(_0x121887) {
     const _0xed726f = Object.values(_0x121887).filter(_0x12d4c9 => _0x12d4c9.sha1 && _0x12d4c9.sha1.trim() !== "").map(_0x36b4d4 => _0x36b4d4.sha1);
     const _0x5b7de7 = await fetch("https://www.kdocs.cn/api/v3/office/file/" + this.data.docId + "/shapes", {
       method: "POST",
+      headers: this.getKDocsHeaders(true),
       credentials: "include",
       body: JSON.stringify({
         ids: _0xed726f,
         support_webp: false
       })
     });
+    if (!_0x5b7de7.ok) {
+      throw new _0x577e2a("获取金山图片地址失败: HTTP " + _0x5b7de7.status + " " + _0x5b7de7.statusText);
+    }
     const _0x55612d = await _0x5b7de7.json();
     const {
       urls: _0x3d219d,
@@ -34715,9 +34815,7 @@ class ae extends b {
   async fetchFirstDoc(_0x2f612a) {
     const _0x1bbb74 = await fetch("https://www.kdocs.cn/api/v3/office/file/" + this.data.docId + "/open/" + _0x2f612a._app, {
       method: "POST",
-      headers: {
-        "Content-Type": "application/json"
-      },
+      headers: this.getKDocsHeaders(true),
       credentials: "include",
       body: JSON.stringify({
         connid: _0x2f612a.connid,
@@ -34740,6 +34838,9 @@ class ae extends b {
         reuse_session_id: "edit/" + _0x2f612a.fileId
       })
     });
+    if (!_0x1bbb74.ok) {
+      throw new _0x577e2a("打开金山文档失败: HTTP " + _0x1bbb74.status + " " + _0x1bbb74.statusText);
+    }
     if (_0x2f612a._app === "otl" || _0x2f612a._app === "image" || _0x2f612a._app === "note") {
       return await _0x1bbb74.json();
     }

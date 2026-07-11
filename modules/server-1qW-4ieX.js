@@ -66,6 +66,9 @@ class o extends Error {
   static environmentError() {
     return new o("【环境异常】请尝试点面板右上角刷新按钮修复");
   }
+  static communicationError() {
+    return new o('通信错误');
+  }
 }
 const c = {
   UNSUPPORTED_TAB: _0x1b5ff7 => "不支持对当前页面进行" + _0x1b5ff7 + "操作",
@@ -977,6 +980,9 @@ const ge = new class {
       domains: ["www.kdocs.cn"],
       paths: [{
         pattern: "/l/:id",
+        docType: "docx"
+      }, {
+        pattern: "/:id",
         docType: "docx"
       }]
     }

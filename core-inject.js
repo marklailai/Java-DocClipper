@@ -848,9 +848,23 @@ var inject = function () {
             }
           };
           S.listenerMap.set(o, c);
-          return S.originalAddEventListener.call(this, W, c, t);
+          try {
+            return S.originalAddEventListener.call(this, W, c, t);
+          } catch (err) {
+            if (W === "unload") {
+              return;
+            }
+            throw err;
+          }
         }
-        return S.originalAddEventListener.call(this, W, o, t);
+        try {
+          return S.originalAddEventListener.call(this, W, o, t);
+        } catch (err) {
+          if (W === "unload") {
+            return;
+          }
+          throw err;
+        }
       };
       EventTarget.prototype.removeEventListener = function (i, k, a) {
         if (Dn.dWQoJ(i, Dn.usSHT) && k) {

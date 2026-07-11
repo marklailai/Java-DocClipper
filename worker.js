@@ -9,6 +9,58 @@ var __publicField = (n, t, W) => __defNormalProp(n, typeof t != "symbol" ? t + "
 var background = function () {
   var n;
   var t;
+  const PUBLIC_KEY_B64 = "MFkwEwYHKoZIzj0CAQYIKoZIzj0DAQcDQgAEYUQkppOo0M8wpz/RcxcdMof00hgu8QCZWZvbUYOz4S8xT4KaQfEfVCzmrrVyfi8eP4L81PHUOc+XTxNy9NR50A==";
+  function base64urlToBuf(base64url) {
+    let base64 = base64url.replace(/-/g, '+').replace(/_/g, '/');
+    while (base64.length % 4) base64 += '=';
+    const raw = atob(base64);
+    const buf = new Uint8Array(raw.length);
+    for (let i = 0; i < raw.length; i++) buf[i] = raw.charCodeAt(i);
+    return buf.buffer;
+  }
+  function strToBuf(str) {
+    const buf = new Uint8Array(str.length);
+    for (let i = 0; i < str.length; i++) buf[i] = str.charCodeAt(i);
+    return buf.buffer;
+  }
+  async function verifyLicense(licenseKey) {
+    if (!licenseKey || typeof licenseKey !== 'string') return { valid: false };
+    const parts = licenseKey.split('.');
+    if (parts.length !== 2) return { valid: false };
+    const [dataB64, sigB64] = parts;
+    try {
+      const dataStr = atob(dataB64.replace(/-/g, '+').replace(/_/g, '/'));
+      const data = JSON.parse(dataStr);
+      if (!data.email || !data.created || !data.expires) return { valid: false };
+      const binaryDer = base64urlToBuf(PUBLIC_KEY_B64);
+      const publicKey = await crypto.subtle.importKey("spki", binaryDer, { name: "ECDSA", namedCurve: "P-256" }, true, ["verify"]);
+      const dataBuf = strToBuf(dataStr);
+      const sigBuf = base64urlToBuf(sigB64);
+      const verified = await crypto.subtle.verify({ name: "ECDSA", hash: { name: "SHA-256" } }, publicKey, sigBuf, dataBuf);
+      if (!verified) return { valid: false };
+      const now = Date.now();
+      if (now < data.created || now > data.expires) return { valid: false };
+      return { valid: true, expires: data.expires };
+    } catch (e) {
+      return { valid: false };
+    }
+  }
+  let cachedLicenseStatus = null;
+  async function checkLicenseCached() {
+    if (cachedLicenseStatus !== null) return cachedLicenseStatus;
+    return new Promise((resolve) => {
+      chrome.storage.local.get(['licenseKey'], async (res) => {
+        const status = await verifyLicense(res.licenseKey);
+        cachedLicenseStatus = status;
+        resolve(status);
+      });
+    });
+  }
+  chrome.storage.onChanged.addListener((changes, areaName) => {
+    if (areaName === 'local' && changes.licenseKey) {
+      cachedLicenseStatus = null;
+    }
+  });
   const dP = {
     IenuI: function (n, t) {
       return n == t;
@@ -721,6 +773,9 @@ var background = function () {
     }
     static environmentError() {
       return new mP(dP.Obzbi);
+    }
+    static communicationError() {
+      return new mP('通信错误');
     }
   }
   const kP = {

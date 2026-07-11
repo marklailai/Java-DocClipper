@@ -2115,6 +2115,9 @@ var copy = function () {
     static environmentError() {
       return new bo(KW.zlqVq);
     }
+    static communicationError() {
+      return new bo('通信错误');
+    }
   }
   const _o = {
     UNSUPPORTED_TAB: n => "不支持对当前页面进行" + n + "操作",
