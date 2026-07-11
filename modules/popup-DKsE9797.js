@@ -929,7 +929,8 @@ const Ct = _0x2160bf({
   }
 });
 const jt = {
-  class: "px-2"
+  class: "px-2",
+  style: "margin-top: 40px;"
 };
 const St = {
   class: "flex justify-between items-center text-[11px] text-gray-500 mb-2.5"
@@ -1435,13 +1436,7 @@ const ws = _0x1096fa(_0x2160bf({
     _0x1a009e();
     return _0x3b5cca(pe, null, {
       header: _0x5890ca(() => [_0x498a7f(be)]),
-      default: _0x5890ca(() => [_0x498a7f(ke), _0x498a7f(Ve), _0x498a7f(Qt), _0x5d761b("div", hs, [_0x5d761b("p", vs, [_0x10e316[0] ||= _0x5d761b("span", {
-        class: "text-error"
-      }, "遇到任何问题，", -1), _0x10e316[1] ||= _0x49268b("请", -1), _0x5d761b("a", {
-        class: "text-blue-500 hover:underline cursor-pointer",
-        href: ("helps" in _0x2d773b ? _0x2d773b.helps : _0x2e458c(_0x1bbc76)).qa,
-        target: "_blank"
-      }, "点击这里查找原因", 8, ys)])]), _0x498a7f(gs)]),
+      default: _0x5890ca(() => [_0x498a7f(ke), _0x498a7f(Ve), _0x498a7f(Qt), _0x498a7f(gs)]),
       _: 1
     });
   }
